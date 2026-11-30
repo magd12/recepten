@@ -24,5 +24,7 @@
         @endforeach
     </ol>
 
+    <p><a href="{{ route('recipes.edit', $recipe) }}" class="btn btn-primary">Bewerken</a></p>
+
     <a href="{{ route('recipes.index') }}">Terug naar alle recepten</a>
 </x-layout>
