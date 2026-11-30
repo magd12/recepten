@@ -1,6 +1,8 @@
 <x-layout title="Recepten">
     <h1>Recepten</h1>
 
+    <p><a href="{{ route('recipes.create') }}">Nieuw recept toevoegen</a></p>
+
     @if($recipes->isEmpty())
         <p>Geen recepten gevonden.</p>
     @else
