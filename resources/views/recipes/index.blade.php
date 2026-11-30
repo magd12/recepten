@@ -3,6 +3,14 @@
 
     <p><a href="{{ route('recipes.create') }}">Nieuw recept toevoegen</a></p>
 
+    <form method="GET" action="{{ route('recipes.index') }}">
+        <input type="text"
+               name="zoek"
+               placeholder="Zoek op titel..."
+               value="{{ request('zoek') }}">
+        <button type="submit">Zoeken</button>
+    </form>
+
     @if($recipes->isEmpty())
         <p>Geen recepten gevonden.</p>
     @else

@@ -8,9 +8,15 @@ use Illuminate\Http\Request;
 
 class RecipeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $recipes = Recipe::with('cuisine')->get();
+        $query = Recipe::with('cuisine');
+
+        if ($request->filled('zoek')) {
+            $query->where('title', 'like', '%' . $request->zoek . '%');
+        }
+
+        $recipes = $query->get();
 
         return view('recipes.index', compact('recipes'));
     }
