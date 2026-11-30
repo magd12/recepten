@@ -1,33 +1,33 @@
-Table keukens {
+Table cuisines {
   id bigint [pk]
-  naam varchar [not null]
-  beschrijving text [not null]
+  name varchar [not null]
+  description text [not null]
   created_at datetime
   updated_at datetime
 }
 
-Table recepten {
+Table recipes {
   id bigint [pk]
-  titel varchar [not null]
-  inleiding text [not null]
-  bereidingstijd integer [not null, note: 'minuten, boven nul']
-  personen integer [not null, note: 'minstens 1']
-  kosten_per_persoon integer [not null, note: 'in centen']
-  bron varchar [null, note: 'niet altijd bekend']
-  keuken_id bigint [not null]
+  title varchar [not null]
+  intro text [not null]
+  prep_time integer [not null, note: 'minuten, boven nul']
+  servings integer [not null, note: 'personen, minstens 1']
+  cost_per_person integer [not null, note: 'in centen']
+  source varchar [null, note: 'bron, niet altijd bekend']
+  cuisine_id bigint [not null]
   created_at datetime
   updated_at datetime
 }
 
-Table stappen {
+Table steps {
   id bigint [pk]
-  recept_id bigint [not null]
-  volgnummer integer [not null]
-  beschrijving text [not null]
+  recipe_id bigint [not null]
+  step_number integer [not null]
+  description text [not null]
   tip text [null, note: 'alleen bij sommige stappen']
   created_at datetime
   updated_at datetime
 }
 
-Ref: recepten.keuken_id > keukens.id
-Ref: stappen.recept_id > recepten.id
+Ref: recipes.cuisine_id > cuisines.id
+Ref: steps.recipe_id > recipes.id
