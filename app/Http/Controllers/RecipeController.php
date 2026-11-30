@@ -24,9 +24,11 @@ class RecipeController extends Controller
         //
     }
 
-    public function show(string $id)
+    public function show(Recipe $recipe)
     {
-        //
+        $recipe->load('cuisine', 'steps');
+
+        return view('recipes.show', compact('recipe'));
     }
 
     public function edit(string $id)
