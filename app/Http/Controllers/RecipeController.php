@@ -88,8 +88,11 @@ class RecipeController extends Controller
             ->with('success', 'Recept aangepast');
     }
 
-    public function destroy(string $id)
+    public function destroy(Recipe $recipe)
     {
-        //
+        $recipe->delete();
+
+        return redirect()->route('recipes.index')
+            ->with('success', 'Recept verwijderd');
     }
 }

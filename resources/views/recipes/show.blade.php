@@ -26,5 +26,13 @@
 
     <p><a href="{{ route('recipes.edit', $recipe) }}" class="btn btn-primary">Bewerken</a></p>
 
+    <form action="{{ route('recipes.destroy', $recipe) }}"
+          method="POST"
+          onsubmit="return confirm('Weet je zeker dat je dit recept wilt verwijderen?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn btn-danger">Verwijderen</button>
+    </form>
+
     <a href="{{ route('recipes.index') }}">Terug naar alle recepten</a>
 </x-layout>
