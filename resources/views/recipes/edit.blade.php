@@ -1,7 +1,12 @@
 <x-layout :title="'Bewerken: ' . $recipe->title">
-    <h1>Recept bewerken: {{ $recipe->title }}</h1>
+    <section class="page-head reveal">
+        <div>
+            <h1>Recept bewerken</h1>
+            <p>{{ $recipe->title }}</p>
+        </div>
+    </section>
 
-    <form action="{{ route('recipes.update', $recipe) }}" method="POST">
+    <form action="{{ route('recipes.update', $recipe) }}" method="POST" class="form-card reveal" style="--i: 1">
         @csrf
         @method('PUT')
 
@@ -46,46 +51,48 @@
             @enderror
         </div>
 
-        <div class="mb-3">
-            <label for="prep_time" class="form-label">Bereidingstijd (in minuten)</label>
-            <input type="number"
-                   class="form-control @error('prep_time') is-invalid @enderror"
-                   id="prep_time"
-                   name="prep_time"
-                   value="{{ old('prep_time', $recipe->prep_time) }}">
-            @error('prep_time')
-                <div class="invalid-feedback">{{ $message }}</div>
-            @enderror
+        <div class="form-grid">
+            <div class="mb-3">
+                <label for="prep_time" class="form-label">Bereidingstijd in minuten</label>
+                <input type="number"
+                       class="form-control @error('prep_time') is-invalid @enderror"
+                       id="prep_time"
+                       name="prep_time"
+                       value="{{ old('prep_time', $recipe->prep_time) }}">
+                @error('prep_time')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="servings" class="form-label">Aantal personen</label>
+                <input type="number"
+                       class="form-control @error('servings') is-invalid @enderror"
+                       id="servings"
+                       name="servings"
+                       value="{{ old('servings', $recipe->servings) }}">
+                @error('servings')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="cost_per_person" class="form-label">Kosten per persoon in euro</label>
+                <input type="number"
+                       class="form-control @error('cost_per_person') is-invalid @enderror"
+                       id="cost_per_person"
+                       name="cost_per_person"
+                       step="0.01"
+                       min="0"
+                       value="{{ old('cost_per_person', $recipe->cost_per_person / 100) }}">
+                @error('cost_per_person')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
         </div>
 
         <div class="mb-3">
-            <label for="servings" class="form-label">Aantal personen</label>
-            <input type="number"
-                   class="form-control @error('servings') is-invalid @enderror"
-                   id="servings"
-                   name="servings"
-                   value="{{ old('servings', $recipe->servings) }}">
-            @error('servings')
-                <div class="invalid-feedback">{{ $message }}</div>
-            @enderror
-        </div>
-
-        <div class="mb-3">
-            <label for="cost_per_person" class="form-label">Kosten per persoon (in euro)</label>
-            <input type="number"
-                   class="form-control @error('cost_per_person') is-invalid @enderror"
-                   id="cost_per_person"
-                   name="cost_per_person"
-                   step="0.01"
-                   min="0"
-                   value="{{ old('cost_per_person', $recipe->cost_per_person / 100) }}">
-            @error('cost_per_person')
-                <div class="invalid-feedback">{{ $message }}</div>
-            @enderror
-        </div>
-
-        <div class="mb-3">
-            <label for="source" class="form-label">Bron (niet verplicht)</label>
+            <label for="source" class="form-label">Bron, niet verplicht</label>
             <input type="text"
                    class="form-control @error('source') is-invalid @enderror"
                    id="source"
@@ -96,7 +103,9 @@
             @enderror
         </div>
 
-        <button type="submit" class="btn btn-primary">Opslaan</button>
-        <a href="{{ route('recipes.show', $recipe) }}" class="btn btn-secondary">Annuleren</a>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Opslaan</button>
+            <a href="{{ route('recipes.show', $recipe) }}" class="btn btn-secondary">Annuleren</a>
+        </div>
     </form>
 </x-layout>
