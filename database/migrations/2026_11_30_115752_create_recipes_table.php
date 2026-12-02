@@ -14,7 +14,7 @@ return new class extends Migration
             $table->text('intro');
             $table->integer('prep_time');
             $table->integer('servings');
-            $table->integer('cost_per_person');
+            $table->integer('cost_per_person')->comment('in centen');
             $table->string('source')->nullable();
             $table->foreignId('cuisine_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
