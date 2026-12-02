@@ -18,6 +18,10 @@ class RecipeController extends Controller
 
         $recipes = $query->get();
 
+        if ($request->ajax()) {
+            return view('recipes.partials.list', compact('recipes'));
+        }
+
         return view('recipes.index', compact('recipes'));
     }
 
